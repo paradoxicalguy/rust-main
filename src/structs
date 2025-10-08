@@ -1,0 +1,16 @@
+struct User {
+    name: String,
+    email: String,
+    active: bool,
+    age: u32,
+}
+
+fn main () {
+    let user = User {
+        name: String::from("abhinav"),
+        email: String::from("abhinavsrivastav6969@gmail.com"),
+        active: true,
+        age: 21,
+    };
+    println!("{} is {} {} {} yo", user.name, user.age, user.email, user.active);
+}
