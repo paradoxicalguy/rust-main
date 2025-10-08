@@ -8,7 +8,7 @@ struct User {
 fn main () {
     let user = User {
         name: String::from("abhinav"),
-        email: String::from("abhinavsrivastav6969@gmail.com"),
+        email: String::from("abhinav6969@hihihaha.com"),
         active: true,
         age: 21,
     };
