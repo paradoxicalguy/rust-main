@@ -14,3 +14,30 @@ fn main () {
     };
     println!("{} is {} {} {} yo", user.name, user.age, user.email, user.active);
 }
+
+
+
+STACK AND HEAP STRUCT, COPY AND CLONE 
+
+struct Stack {
+    age: u32, 
+    value: bool,
+}
+
+struct Heap {
+    name: String,
+    email: String,
+}
+
+fn main() {
+    let user0 = Stack {
+        age: 21,
+        value: false,
+    };
+
+    let user1 = Heap {
+        name: String::from("paradox"),
+        email: String::from("paradox.com")
+    };
+    println!{"age of user0 is {} value is {} name of user1 is {} their email is {}", user0.age, user0.value, user1.name, user1.email};
+}
