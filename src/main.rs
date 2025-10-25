@@ -1,28 +1,73 @@
-fn main() {
-    stack_fn();
-    heap_fn();
-    update_string();
+use std::io;
+
+struct Task {
+    task: String,
+    done: bool,
 }
+ impl Task {
+    fn new(task: String) -> Task {
+        Task {task, done: false}
+    }
 
-fn stack_fn() {
-    let a = 69;
-    let b = 420; 
-    let c = a + b;
-    println!("stack fn: sum of {} and {} is {}", a, b, c);
-}
+    fn complete(&mut self) {
+        self.done = true;
+    }
+ }
 
-fn heap_fn() {
-    let s1: String = String::from("hellu");
-    let s2: String = String::from("world");
-    let combined = format!("{} {}", s1, s2);
-    println!("heap fn: combined string is: '{}'", combined);
-}
+ fn main() {
+    let mut tasks: Vec<Task> = Vec::new();
 
-fn update_string() {
-    let mut s= String::from("initial string");
-    println!("before update:{}", s);
+    loop {
+        println!("choose an option");
+        println!("1. add task");
+        println!("2. show tasks");
+        println!("3. complete task");
+        println!("4. quit");
 
-    s.push_str("   adding some after the initial string");
-    println!("after update: {}", s);
-}
+        let mut choice = String::new();
+        io::stdin().read_line(&mut choice).unwrap();
+        let choice = choice.trim();
 
+        match choice {
+            "1" => {
+                println!("enter the task:");
+                let mut task_text = String::new();
+                io::stdin().read_line(&mut task_text).unwrap();
+                let task_text = task_text.trim().to_string();
+                let task = Task::new(task_text);
+                tasks.push(task);
+                println!("task added");
+            }
+
+            "2" => {
+                println!("your tasks:");
+                for (i, t) in tasks.iter().enumerate() {
+                    println!("{}. {} [{}]", i + 1, t.task, if t.done{"done"} else {"not done"} );
+                }
+            }
+
+            "3" => {
+                println!("enter task number to complete:");
+                let mut num_str = String::new();
+                io::stdin().read_line(&mut num_str).unwrap();
+
+                if let Ok(num) = num_str.trim().parse::<usize>() {
+                    if num > 0 && num <= tasks.len() {
+                        tasks[num - 1].complete();
+                        println!("task marked as done");
+                    } else {
+                        println!("invalid task numer");
+                    }
+                } else {
+                    println!("elter a valid number");
+                }
+            }
+
+            "4" => {
+                println!("all done");
+                break;
+            }
+            _ => println!("invalid option, try again"),
+        }
+    }
+ }
